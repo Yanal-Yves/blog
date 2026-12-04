@@ -25,7 +25,9 @@ DMARC utilise les résultats de SPF et DKIM et ajoute une règle simple : **Pour
 - `p=none` : **Observation uniquement**. "Dis-moi juste qui échoue, mais laisse passer l'e-mail." (Idéal pour commencer et auditer).
 - `p=quarantine` : **Mise en doute**. "Mets les e-mails qui échouent dans le dossier Spam du destinataire."
 - `p=reject` : **Protection maximale**. "Rejette purement et simplement les e-mails qui échouent. Ils n'arriveront jamais."
-3. **Le Reporting (RUA/RUF) :** C'est la boucle de rétroaction. Les serveurs de réception (Gmail, Yahoo, etc.) envoient des rapports XML quotidiens à l'adresse définie dans le record DMARC. Cela permet à l'administrateur de savoir exactement qui envoie des e-mails en son nom (légitimement ou non) et de corriger sa configuration avant de passer en mode `reject`.
+3. **Le Reporting (RUA/RUF) :** C'est la boucle de rétroaction, et elle comporte deux types de rapports :
+- **RUA (rapports agrégés)** : des fichiers XML quotidiens qui comptent les e-mails reçus par IP source, avec le résultat SPF/DKIM et l'alignement. Ils ne contiennent aucune donnée personnelle, et les grands fournisseurs (Gmail, Microsoft, Yahoo) les envoient. Ils permettent à l'administrateur de savoir exactement qui envoie des e-mails en son nom (légitimement ou non) et de corriger sa configuration avant de passer en mode `reject`.
+- **RUF (rapports forensiques)** : une copie, au moins des en-têtes, de chaque message en échec. Comme ils contiennent des données personnelles, Gmail ([aide Google Workspace](https://support.google.com/a/answer/2466563?hl=fr)) et Microsoft, pour Microsoft 365 ([documentation Microsoft Learn](https://learn.microsoft.com/fr-fr/defender-office-365/email-authentication-dmarc-configure)) comme pour Outlook.com ([blog Microsoft Defender for Office 365](https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730)), n'en envoient pas du tout. Proton fait très probablement de même. Il ne faut pas compter dessus pour identifier une source.
 
 ```mermaid
 graph TD
