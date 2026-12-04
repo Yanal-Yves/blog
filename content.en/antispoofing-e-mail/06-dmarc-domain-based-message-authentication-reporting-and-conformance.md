@@ -25,7 +25,9 @@ DMARC uses the results of SPF and DKIM and adds a simple rule: **For the email t
 - `p=none`: **Observation only**. "Just tell me who is failing, but let the email through." (Ideal for getting started and auditing.)
 - `p=quarantine`: **Suspicion**. "Put the failing emails in the recipient's Spam folder."
 - `p=reject`: **Maximum protection**. "Simply reject the failing emails. They will never arrive."
-3. **Reporting (RUA/RUF):** This is the feedback loop. Receiving servers (Gmail, Yahoo, etc.) send daily XML reports to the address defined in the DMARC record. This allows the administrator to know exactly who is sending emails on their behalf (legitimately or not) and to fix their configuration before switching to `reject` mode.
+3. **Reporting (RUA/RUF):** This is the feedback loop, and it comes with two types of reports:
+- **RUA (aggregate reports)**: daily XML files that count the emails received per source IP, with the SPF/DKIM result and alignment. They contain no personal data, and the major providers (Gmail, Microsoft, Yahoo) send them. They allow the administrator to know exactly who is sending emails on their behalf (legitimately or not) and to fix their configuration before switching to `reject` mode.
+- **RUF (forensic reports)**: a copy, at least of the headers, of each failing message. Because they contain personal data, Gmail ([Google Workspace Admin Help](https://support.google.com/a/answer/2466563?hl=en)) and Microsoft — for Microsoft 365 ([Microsoft Learn documentation](https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure)) as well as Outlook.com ([Microsoft Defender for Office 365 blog](https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730)) — do not send them at all. Proton very likely does the same. Do not rely on them to identify a source.
 
 ```mermaid
 graph TD
